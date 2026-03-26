@@ -1,0 +1,48 @@
+﻿{% extends 'base.html' %}
+{% block title %}Carrito{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Carrito</h1>
+</section>
+
+<section class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Total</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for item in cart['items'] %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>CRC {{ '%.2f'|format(item.unit_price) }}</td>
+        <td>
+          <form method="post" action="{{ url_for('web.cart_update') }}" class="inline-form">
+            <input type="hidden" name="product_id" value="{{ item.product_id }}" />
+            <input type="number" name="quantity" min="0" value="{{ item.quantity }}" />
+            <button type="submit">Actualizar</button>
+          </form>
+        </td>
+        <td>CRC {{ '%.2f'|format(item.line_total) }}</td>
+        <td>
+          <form method="post" action="{{ url_for('web.cart_remove') }}">
+            <input type="hidden" name="product_id" value="{{ item.product_id }}" />
+            <button class="danger" type="submit">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">Tu carrito esta vacio.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="summary">
+  <p>Subtotal: <strong>CRC {{ '%.2f'|format(cart.subtotal) }}</strong></p>
+  <p>Impuestos: <strong>CRC {{ '%.2f'|format(cart.taxes) }}</strong></p>
+  <p>Total: <strong>CRC {{ '%.2f'|format(cart.total) }}</strong></p>
+  <form method="post" action="{{ url_for('web.checkout') }}">
+    <button type="submit">Confirmar pedido</button>
+  </form>
+</section>
+{% endblock %}

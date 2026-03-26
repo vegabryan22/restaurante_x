@@ -1,0 +1,17 @@
+﻿{% extends 'base.html' %}
+{% block title %}Registro{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Crear cuenta</h1>
+  <form method="post" class="form-grid">
+    <label>Nombre completo</label>
+    <input type="text" name="full_name" required />
+    <label>Correo</label>
+    <input type="email" name="email" required />
+    <label>Contrasena</label>
+    <input type="password" name="password" required />
+    <button type="submit">Registrarme</button>
+  </form>
+  <p>Ya tienes cuenta? <a href="{{ url_for('web.login_page') }}">Inicia sesion</a></p>
+</section>
+{% endblock %}

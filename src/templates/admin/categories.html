@@ -1,0 +1,27 @@
+﻿{% extends 'base.html' %}
+{% block title %}Categorias{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Gestion de categorias</h1>
+  <form method="post" class="form-grid">
+    <label>Nombre</label>
+    <input type="text" name="name" required />
+    <label>Descripcion</label>
+    <input type="text" name="description" />
+    <button type="submit">Crear categoria</button>
+  </form>
+</section>
+
+<section class="table-wrap">
+  <table>
+    <thead><tr><th>ID</th><th>Nombre</th><th>Descripcion</th></tr></thead>
+    <tbody>
+      {% for c in categories %}
+      <tr><td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.description }}</td></tr>
+      {% else %}
+      <tr><td colspan="3">No hay categorias.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

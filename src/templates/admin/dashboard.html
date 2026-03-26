@@ -1,0 +1,29 @@
+﻿{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Panel administrativo</h1>
+</section>
+
+<section class="stats">
+  <article class="stat-card">
+    <h3>Ventas entregadas</h3>
+    <p>CRC {{ '%.2f'|format(metrics.total_sales) }}</p>
+  </article>
+  <article class="stat-card">
+    <h3>Dias con pedidos</h3>
+    <p>{{ metrics.daily_orders|length }}</p>
+  </article>
+</section>
+
+<section class="panel">
+  <h2>Ultimos pedidos</h2>
+  <ul>
+    {% for o in recent_orders %}
+    <li>#{{ o.id }} | Usuario {{ o.user_id }} | {{ o.status }} | CRC {{ '%.2f'|format(o.total|float) }}</li>
+    {% else %}
+    <li>Sin pedidos aun.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

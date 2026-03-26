@@ -1,0 +1,26 @@
+﻿{% extends 'base.html' %}
+{% block title %}Menu{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Menu</h1>
+  <p class="muted">Explora productos y agregalos al carrito.</p>
+</section>
+
+<section class="grid cards">
+  {% for p in products %}
+  <article class="card">
+    <h3>{{ p.name }}</h3>
+    <p class="muted">{{ p.category.name }}</p>
+    <p>{{ p.description or 'Sin descripcion' }}</p>
+    <p class="price">CRC {{ '%.2f'|format(p.unit_price|float) }}</p>
+    <form method="post" action="{{ url_for('web.cart_add') }}" class="inline-form">
+      <input type="hidden" name="product_id" value="{{ p.id }}" />
+      <input type="number" name="quantity" min="1" value="1" />
+      <button type="submit">Agregar</button>
+    </form>
+  </article>
+  {% else %}
+  <p>No hay productos disponibles.</p>
+  {% endfor %}
+</section>
+{% endblock %}

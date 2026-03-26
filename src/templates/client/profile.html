@@ -1,0 +1,50 @@
+﻿{% extends 'base.html' %}
+{% block title %}Mi Perfil{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Mi perfil</h1>
+  <p class="muted">Actualiza tus datos de contacto y direccion de entrega.</p>
+  <form method="post" class="form-grid">
+    <label>Nombre completo</label>
+    <input type="text" name="full_name" value="{{ profile.full_name }}" required />
+
+    <label>Correo</label>
+    <input type="email" value="{{ profile.email }}" disabled />
+
+    <label>Telefono</label>
+    <input type="text" name="phone" value="{{ profile.phone }}" />
+
+    <label>Direccion</label>
+    <input type="text" name="address_line" value="{{ profile.address_line }}" />
+
+    <label>Ciudad</label>
+    <input type="text" name="city" value="{{ profile.city }}" />
+
+    <label>Referencia</label>
+    <input type="text" name="reference" value="{{ profile.reference }}" />
+
+    <button type="submit">Guardar cambios</button>
+  </form>
+</section>
+
+<section class="panel" style="margin-top: 1rem;">
+  <h2>Historial de pedidos</h2>
+  <div class="order-list">
+    {% for order in orders %}
+    <article class="card">
+      <h3>Pedido #{{ order.id }}</h3>
+      <p>Estado: <strong>{{ order.status }}</strong></p>
+      <p>Fecha: {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+      <p>Total: CRC {{ '%.2f'|format(order.total|float) }}</p>
+      <ul>
+        {% for d in order.details %}
+        <li>{{ d.product.name }} x{{ d.quantity }} (CRC {{ '%.2f'|format(d.line_total|float) }})</li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% else %}
+    <p>No tienes pedidos todavia.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

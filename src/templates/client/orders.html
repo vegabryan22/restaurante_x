@@ -1,0 +1,25 @@
+﻿{% extends 'base.html' %}
+{% block title %}Mis Pedidos{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Historial de pedidos</h1>
+</section>
+
+<section class="order-list">
+  {% for order in orders %}
+  <article class="card">
+    <h3>Pedido #{{ order.id }}</h3>
+    <p>Estado: <strong>{{ order.status }}</strong></p>
+    <p>Fecha: {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+    <p>Total: CRC {{ '%.2f'|format(order.total|float) }}</p>
+    <ul>
+      {% for d in order.details %}
+      <li>{{ d.product.name }} x{{ d.quantity }} (CRC {{ '%.2f'|format(d.line_total|float) }})</li>
+      {% endfor %}
+    </ul>
+  </article>
+  {% else %}
+  <p>No tienes pedidos registrados.</p>
+  {% endfor %}
+</section>
+{% endblock %}
